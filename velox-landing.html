@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velox — AI Automation That Works While You Sleep</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A0F1E;
+    --navy-mid: #111827;
+    --cobalt: #2D5BFF;
+    --cobalt-light: #4F7AFF;
+    --cobalt-glow: rgba(45, 91, 255, 0.15);
+    --ice: #E8EEFF;
+    --slate: #8892B0;
+    --white: #FFFFFF;
+    --border: rgba(136, 146, 176, 0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(10, 15, 30, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--cobalt);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--cobalt);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.8); }
+  }
+
+  .nav-cta {
+    background: var(--cobalt);
+    color: var(--white);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .nav-cta:hover { background: var(--cobalt-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(45, 91, 255, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(45, 91, 255, 0.1);
+    border: 1px solid rgba(45, 91, 255, 0.3);
+    color: var(--ice);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--cobalt-light);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    max-width: 820px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--cobalt-light);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--slate);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* WAITLIST FORM */
+  .waitlist-form {
+    display: flex;
+    gap: 10px;
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto 20px;
+  }
+
+  .waitlist-form input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .waitlist-form input::placeholder { color: var(--slate); }
+  .waitlist-form input:focus { border-color: var(--cobalt); }
+
+  .btn-primary {
+    background: var(--cobalt);
+    color: var(--white);
+    border: none;
+    padding: 14px 26px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover { background: var(--cobalt-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(45,91,255,0.4); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .waitlist-meta {
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  .waitlist-meta strong { color: var(--ice); }
+
+  .success-msg {
+    display: none;
+    background: rgba(45, 91, 255, 0.1);
+    border: 1px solid rgba(45, 91, 255, 0.3);
+    color: var(--ice);
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    max-width: 460px;
+    margin: 0 auto 20px;
+    text-align: center;
+  }
+
+  /* PIPELINE ANIMATION */
+  .pipeline-wrap {
+    width: 100%;
+    max-width: 760px;
+    margin: 64px auto 0;
+    position: relative;
+  }
+
+  .pipeline-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 20px;
+  }
+
+  .pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pipeline::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(45,91,255,0.06), transparent);
+    animation: sweep 3s infinite ease-in-out;
+  }
+
+  @keyframes sweep {
+    0% { left: -60%; }
+    100% { left: 120%; }
+  }
+
+  .p-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    position: relative;
+  }
+
+  .p-icon {
+    width: 44px; height: 44px;
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .p-node.active .p-icon {
+    border-color: var(--cobalt);
+    box-shadow: 0 0 20px rgba(45,91,255,0.3);
+    background: rgba(45,91,255,0.1);
+  }
+
+  .p-name {
+    font-size: 11px;
+    color: var(--slate);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .p-node.active .p-name { color: var(--ice); }
+
+  .p-arrow {
+    font-size: 16px;
+    color: var(--border);
+    margin: 0 4px;
+    flex-shrink: 0;
+    transition: color 0.3s;
+    margin-bottom: 20px;
+  }
+
+  .p-arrow.active { color: var(--cobalt-light); }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 64px;
+    padding: 60px 24px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-num span { color: var(--cobalt-light); }
+  .stat-label { font-size: 14px; color: var(--slate); }
+
+  /* FEATURES */
+  section { padding: 100px 24px; }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cobalt-light);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--slate);
+    max-width: 480px;
+    margin: 0 auto 64px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .feature-card {
+    background: var(--navy);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+
+  .feature-card:hover { background: rgba(45,91,255,0.05); }
+
+  .feature-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .feature-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--navy-mid); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: calc(16.67% + 20px);
+    right: calc(16.67% + 20px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--cobalt), transparent 50%, var(--cobalt));
+    opacity: 0.3;
+  }
+
+  .step { text-align: center; }
+
+  .step-num {
+    width: 56px; height: 56px;
+    background: var(--navy);
+    border: 1px solid var(--cobalt);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cobalt-light);
+    box-shadow: 0 0 20px rgba(45,91,255,0.2);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .step-desc { font-size: 14px; color: var(--slate); line-height: 1.65; }
+
+  /* USE CASES */
+  .use-cases {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .use-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .use-card:hover {
+    border-color: rgba(45,91,255,0.3);
+    background: rgba(45,91,255,0.04);
+    transform: translateY(-2px);
+  }
+
+  .use-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cobalt-light);
+    margin-bottom: 10px;
+  }
+
+  .use-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .use-desc { font-size: 14px; color: var(--slate); line-height: 1.6; }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center;
+    padding: 120px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(45, 91, 255, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 { margin-bottom: 16px; }
+
+  .cta-section p {
+    color: var(--slate);
+    margin-bottom: 40px;
+    font-size: 17px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-copy { font-size: 13px; color: var(--slate); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    .use-cases { grid-template-columns: 1fr; }
+    .stats { gap: 32px; flex-wrap: wrap; }
+    .waitlist-form { flex-direction: column; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .pipeline { padding: 20px 12px; }
+    .p-name { font-size: 9px; }
+    .p-icon { width: 36px; height: 36px; font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    Velox
+  </a>
+  <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Now accepting early access applications
+  </div>
+  <h1>Your business runs.<br><em>Even without you.</em></h1>
+  <p class="hero-sub">Velox connects your tools, triggers your workflows, and handles the repetitive work — autonomously, around the clock.</p>
+
+  <div class="waitlist-form" id="waitlist">
+    <input type="email" id="emailInput" placeholder="Enter your work email" autocomplete="email">
+    <button class="btn-primary" onclick="joinWaitlist()">Get Early Access</button>
+  </div>
+  <div class="success-msg" id="successMsg">
+    🎉 You're on the list! We'll be in touch soon.
+  </div>
+  <p class="waitlist-meta" id="waitlistCount">Join <strong>847</strong> others already on the waitlist</p>
+
+  <!-- PIPELINE -->
+  <div class="pipeline-wrap">
+    <p class="pipeline-label">Live automation pipeline</p>
+    <div class="pipeline" id="pipeline">
+      <div class="p-node" id="node0">
+        <div class="p-icon">📥</div>
+        <span class="p-name">Trigger</span>
+      </div>
+      <div class="p-arrow" id="arr0">→</div>
+      <div class="p-node" id="node1">
+        <div class="p-icon">🤖</div>
+        <span class="p-name">AI Process</span>
+      </div>
+      <div class="p-arrow" id="arr1">→</div>
+      <div class="p-node" id="node2">
+        <div class="p-icon">⚡</div>
+        <span class="p-name">Enrich</span>
+      </div>
+      <div class="p-arrow" id="arr2">→</div>
+      <div class="p-node" id="node3">
+        <div class="p-icon">🔗</div>
+        <span class="p-name">Route</span>
+      </div>
+      <div class="p-arrow" id="arr3">→</div>
+      <div class="p-node" id="node4">
+        <div class="p-icon">✅</div>
+        <span class="p-name">Done</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">12<span>×</span></div>
+    <div class="stat-label">faster than manual workflows</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">98<span>%</span></div>
+    <div class="stat-label">reduction in repetitive tasks</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24<span>/7</span></div>
+    <div class="stat-label">autonomous operation</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section>
+  <p class="section-label">What Velox does</p>
+  <h2>Built for the work<br>you keep putting off</h2>
+  <p class="section-sub">Every hour your team spends on manual tasks is an hour not spent on the things only humans can do.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🧠</span>
+      <div class="feature-title">AI-native logic</div>
+      <div class="feature-desc">Workflows that understand context, not just conditions. Route, classify, and act based on what the data actually means.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔌</span>
+      <div class="feature-title">Connect everything</div>
+      <div class="feature-desc">Works with the tools your team already uses — Slack, Gmail, Notion, Salesforce, and 200+ others out of the box.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-title">Trigger on anything</div>
+      <div class="feature-desc">New email, form submission, webhook, schedule, or data change — Velox reacts in milliseconds, every time.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📊</span>
+      <div class="feature-title">Full observability</div>
+      <div class="feature-desc">See every run, every decision, every output. Debug in seconds with a clear trace of exactly what happened and why.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🛡️</span>
+      <div class="feature-title">Enterprise-grade security</div>
+      <div class="feature-desc">SOC 2 compliant. Your data never leaves your control. Role-based access, audit logs, and SSO included.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🚀</span>
+      <div class="feature-title">Ship in minutes</div>
+      <div class="feature-desc">Describe your workflow in plain English. Velox builds it. No engineering required to go from idea to production.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <p class="section-label">How it works</p>
+  <h2>Three steps to hands-free</h2>
+  <p class="section-sub">You describe the outcome. Velox handles the rest.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Connect your tools</div>
+      <div class="step-desc">Link your existing apps in one click. Velox reads your data, understands your structure, and maps everything automatically.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Define your workflow</div>
+      <div class="step-desc">Tell Velox what you want to happen and when. Use our visual builder or just describe it — the AI fills in the gaps.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Let it run</div>
+      <div class="step-desc">Deploy with one click. Velox runs your automation 24/7, alerts you only when human judgment is needed.</div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section>
+  <p class="section-label">Built for your team</p>
+  <h2>What teams automate first</h2>
+  <p class="section-sub">Real workflows, real results — across every function.</p>
+  <div class="use-cases">
+    <div class="use-card">
+      <span class="use-tag">Sales</span>
+      <div class="use-title">Lead qualification & follow-up</div>
+      <div class="use-desc">Score inbound leads the moment they arrive, enrich with company data, and trigger personalized outreach — all before your rep finishes their coffee.</div>
+    </div>
+    <div class="use-card">
+      <span class="use-tag">Operations</span>
+      <div class="use-title">Invoice & vendor processing</div>
+      <div class="use-desc">Extract, categorize, and route invoices automatically. Flag anomalies, sync to your accounting system, and notify approvers instantly.</div>
+    </div>
+    <div class="use-card">
+      <span class="use-tag">Support</span>
+      <div class="use-title">Ticket triage & resolution</div>
+      <div class="use-desc">Classify, prioritize, and auto-resolve common support tickets. Escalate edge cases to humans with full context already assembled.</div>
+    </div>
+    <div class="use-card">
+      <span class="use-tag">Marketing</span>
+      <div class="use-title">Content & campaign workflows</div>
+      <div class="use-desc">Automate publishing schedules, segment audiences from CRM data, and trigger campaigns based on real-time behavior signals.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="section-label">Early access</p>
+  <h2>Be first to move fast.</h2>
+  <p>Velox launches in Q3 2026. Waitlist members get priority onboarding,<br>locked-in early pricing, and a dedicated setup session.</p>
+  <div class="waitlist-form" style="max-width:460px; margin: 0 auto 16px;">
+    <input type="email" id="emailInput2" placeholder="Enter your work email" autocomplete="email">
+    <button class="btn-primary" onclick="joinWaitlist2()">Reserve My Spot</button>
+  </div>
+  <div class="success-msg" id="successMsg2"></div>
+  <p class="waitlist-meta">No credit card. No spam. Unsubscribe anytime.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo-dot"></div>
+    Velox
+  </div>
+  <p class="footer-copy">© 2026 Velox Inc. — AI automation for modern teams.</p>
+</footer>
+
+<script>
+  // Pipeline animation
+  const nodes = 5;
+  let activeNode = 0;
+
+  function animatePipeline() {
+    for (let i = 0; i < nodes; i++) {
+      document.getElementById('node' + i)?.classList.remove('active');
+    }
+    for (let i = 0; i < nodes - 1; i++) {
+      const arr = document.getElementById('arr' + i);
+      if (arr) arr.classList.remove('active');
+    }
+
+    document.getElementById('node' + activeNode)?.classList.add('active');
+    if (activeNode > 0) {
+      document.getElementById('arr' + (activeNode - 1))?.classList.add('active');
+    }
+
+    activeNode = (activeNode + 1) % nodes;
+  }
+
+  animatePipeline();
+  setInterval(animatePipeline, 900);
+
+  // Waitlist counter (persisted in localStorage simulation via closure)
+  let waitlistCount = 847;
+
+  function joinWaitlist() {
+    const input = document.getElementById('emailInput');
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      input.style.borderColor = '#ff4d4d';
+      input.focus();
+      setTimeout(() => input.style.borderColor = '', 1500);
+      return;
+    }
+    waitlistCount++;
+    document.getElementById('waitlistCount').innerHTML = `Join <strong>${waitlistCount}</strong> others already on the waitlist`;
+    document.querySelector('#waitlist').closest('.hero').querySelector('.waitlist-form').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  function joinWaitlist2() {
+    const input = document.getElementById('emailInput2');
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      input.style.borderColor = '#ff4d4d';
+      input.focus();
+      setTimeout(() => input.style.borderColor = '', 1500);
+      return;
+    }
+    waitlistCount++;
+    const form = input.closest('.waitlist-form');
+    form.style.display = 'none';
+    const msg = document.getElementById('successMsg2');
+    msg.textContent = "🎉 You're on the list! We'll reach out with early access details.";
+    msg.style.display = 'block';
+  }
+</script>
+</body>
+</html>
